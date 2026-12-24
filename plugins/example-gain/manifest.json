@@ -1,0 +1,15 @@
+{
+  "identifier": "example.gain",
+  "name": "Example Gain",
+  "bucket": "PROCESSING",
+  "modules": [
+    {
+      "identifier": "gain",
+      "name": "Gain",
+      "controls": [
+        { "identifier": "level", "name": "Level", "kind": "number", "minimum": -60, "maximum": 12, "value": 0 },
+        { "identifier": "mute", "name": "Mute", "kind": "switch", "value": false }
+      ]
+    }
+  ]
+}

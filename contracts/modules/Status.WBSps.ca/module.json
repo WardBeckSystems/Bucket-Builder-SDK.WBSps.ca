@@ -1,0 +1,52 @@
+{
+  "modules": [
+    {
+      "model": "M526",
+      "name": "Channel Status Module",
+      "does": "CHANNEL STATUS",
+      "view": "faders",
+      "archive": "M526",
+      "from": null,
+      "core": {
+        "repo": "WardBeckSystems/Status.WBSps.ca",
+        "path": "web",
+        "crate": null
+      },
+      "engine": null,
+      "io": {
+        "in": "none",
+        "out": "none"
+      },
+      "guide": [
+        "WATCH a lit number: assigned and on.",
+        "WATCH a red number: assigned and muted.",
+        "WATCH SUB and MSTR light for the bank."
+      ]
+    },
+    {
+      "model": "M524A",
+      "name": "Computer Status Module",
+      "does": "COMPUTER STATUS",
+      "view": "fadersroute",
+      "archive": "M524A",
+      "from": null,
+      "core": {
+        "repo": "WardBeckSystems/Status.WBSps.ca",
+        "path": "web",
+        "crate": null
+      },
+      "engine": null,
+      "io": {
+        "in": "none",
+        "out": "none"
+      },
+      "guide": [
+        "TYPE a number, then push GRP A.",
+        "TYPE a channel number, then push CH.",
+        "PUSH GRP A: the channel joins it.",
+        "PUSH S to solo it, S/OFF for none.",
+        "WATCH its dashes light on the glass."
+      ]
+    }
+  ]
+}

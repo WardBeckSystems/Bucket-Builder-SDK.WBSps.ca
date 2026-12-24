@@ -1,0 +1,90 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bucket Builder SDK</title>
+<style>
+  body { font: 15px system-ui, sans-serif; background: #15171a; color: #e8e8e8; max-width: 44rem; margin: 2rem auto; padding: 0 1rem; }
+  #drop { border: 2px dashed #6b7480; border-radius: 10px; padding: 2rem; text-align: center; cursor: pointer; }
+  #drop.over { border-color: #3fb6c8; background: #1d2a2e; }
+  section { background: #202328; border-radius: 10px; padding: 1rem; margin-top: 1rem; }
+  header { display: flex; gap: .5rem; align-items: center; }
+  h2 { font-size: 1.05rem; margin: 0; flex: 1; }
+  label { display: flex; gap: 1rem; align-items: center; margin-top: .5rem; }
+  label span:first-child { width: 8rem; }
+  #message { color: #f3b13a; min-height: 1.4em; }
+</style>
+<h1>Bucket Builder SDK</h1>
+<div id="drop">Drop a <b>.bucket</b> file here, or click to pick one
+  <input id="pick" type="file" accept=".bucket" hidden></div>
+<p>A started plugin is a program that runs as you. Start only a plugin that you trust.</p>
+<p id="message" role="status"></p>
+<div id="plugins"></div>
+<script>
+const key = location.hash.slice(1) || sessionStorage.getItem('key') || '';
+sessionStorage.setItem('key', key);
+history.replaceState(null, '', '/');
+let shown = '';
+
+function say(text) { document.getElementById('message').textContent = text; }
+
+async function call(path, body) {
+  const reply = await fetch(path, { method: body === undefined ? 'GET' : 'POST', headers: { 'X-Bucket-Key': key }, body });
+  const answer = await reply.json();
+  if (!reply.ok) throw new Error(answer.reason);
+  return answer;
+}
+
+async function act(path, body) {
+  try { await call(path, body); say(''); } catch (failure) { say(failure.message); }
+  shown = '';
+  refresh();
+}
+
+function element(tag, properties = {}, ...children) {
+  const made = Object.assign(document.createElement(tag), properties);
+  made.append(...children);
+  return made;
+}
+
+function input(plugin, module, control) {
+  const send = value => act('/api/set', JSON.stringify({ plugin, module, control: control.identifier, value }));
+  if (control.kind === 'action') return element('button', { textContent: 'Do', onclick: () => send(null) });
+  if (control.kind === 'switch') return element('input', { type: 'checkbox', checked: control.value, onchange: event => send(event.target.checked) });
+  if (control.kind === 'text') return element('input', { value: control.value, onchange: event => send(event.target.value) });
+  return element('input', { type: 'number', step: 'any', min: control.minimum, max: control.maximum, value: control.value,
+    onchange: event => send(Number(event.target.value)) });
+}
+
+function card(plugin) {
+  const button = (text, path) => element('button', { textContent: text,
+    onclick: () => act(path, JSON.stringify({ plugin: plugin.identifier })) });
+  const head = element('header', {}, element('h2', { textContent: `${plugin.name} — ${plugin.bucket}` }),
+    element('span', { textContent: plugin.running ? 'running' : 'stopped' }));
+  if (plugin.installed) head.append(plugin.running ? button('Stop', '/api/stop') : button('Start', '/api/start'), button('Remove', '/api/remove'));
+  const made = element('section', {}, head);
+  if (plugin.running) for (const module of plugin.modules) for (const control of module.controls)
+    made.append(element('label', {}, element('span', { textContent: `${module.name}: ${control.name}` }),
+      input(plugin.identifier, module.identifier, control)));
+  return made;
+}
+
+async function refresh() {
+  try {
+    const plugins = await call('/api/state');
+    const text = JSON.stringify(plugins);
+    if (text !== shown) { shown = text; document.getElementById('plugins').replaceChildren(...plugins.map(card)); }
+  } catch (failure) { say(failure.message); }
+}
+
+async function take(file) { if (file) await act('/api/install', await file.arrayBuffer()); }
+
+const drop = document.getElementById('drop'), pick = document.getElementById('pick');
+drop.onclick = () => pick.click();
+pick.onchange = () => { take(pick.files[0]); pick.value = ''; };
+addEventListener('dragover', event => { event.preventDefault(); drop.classList.add('over'); });
+addEventListener('dragleave', () => drop.classList.remove('over'));
+addEventListener('drop', event => { event.preventDefault(); drop.classList.remove('over'); take(event.dataTransfer.files[0]); });
+
+refresh();
+setInterval(refresh, 1000);
+</script>

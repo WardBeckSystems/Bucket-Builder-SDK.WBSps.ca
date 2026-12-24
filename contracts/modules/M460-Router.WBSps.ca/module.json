@@ -1,0 +1,96 @@
+{
+  "modules": [
+    {
+      "model": "M460",
+      "name": "M460 Input & Bus Assign Strip",
+      "foot": "M460 INPUT",
+      "does": "MIC/LINE PREAMP, HPF, PAN, FADER AND BUS/AUX/FB/IFB ROUTING",
+      "view": "m460",
+      "archive": "M460",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PICK MIC or LINE at the input.",
+        "TURN SENS for a healthy level.",
+        "PUSH a BUS ASSIGN key to route.",
+        "PUSH ON and raise the fader.",
+        "WATCH the meter needle swing."
+      ]
+    },
+    {
+      "model": "M460A",
+      "name": "M460A Production Input Strip",
+      "foot": "M460A INPUT",
+      "does": "INPUT PREAMP WITH 3-BAND EQUALIZER AND STEREO BUS ROUTING",
+      "view": "m460",
+      "archive": "M460A",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH IN to engage the equalizer.",
+        "TURN LF, MF and HF to shape.",
+        "PUSH PGM or SUB 1 to assign.",
+        "LISTEN to the voice on PGM."
+      ]
+    },
+    {
+      "model": "M460M",
+      "name": "M460M Input & Equalizer Module",
+      "foot": "M460M INPUT/EQ",
+      "does": "4-110 PREAMP, 40-250 HZ HPF, 4-BAND 4-126 EQ AND SR DIRECT OUT",
+      "view": "m460",
+      "archive": "M460M",
+      "from": null,
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/m460-strip.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "TURN HPF from OFF to roll off lows.",
+        "PUSH IN for the 4-band equalizer.",
+        "PUSH SR for the direct output.",
+        "LISTEN as the low rumble falls away."
+      ]
+    },
+    {
+      "model": "M460-MX",
+      "name": "M460 Crosspoint Router Matrix",
+      "foot": "ROUTER MATRIX",
+      "does": "8-INPUT CROSSPOINT MATRIX TO BUSES, AUXES, FOLDBACK AND IFB",
+      "view": "m460",
+      "archive": null,
+      "from": "M460",
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/router-matrix.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "PUSH a crosspoint key to route a channel.",
+        "PICK BROADCAST or MIX-MINUS for a preset.",
+        "PUSH STO and A to store a snapshot.",
+        "WATCH the switch light on the M460 strip."
+      ]
+    },
+    {
+      "model": "M460-BUS",
+      "name": "M460 Bus, Aux, Foldback & IFB Master",
+      "foot": "BUS & IFB MASTER",
+      "does": "MASTER OUTPUTS, METERS, IFB INTERRUPT TALKBACK AND TAP OUTPUT MAP",
+      "view": "m460",
+      "archive": null,
+      "from": "M460",
+      "core": { "repo": "WardBeckSystems/M460-Router.WBSps.ca", "path": "web/master-buses.ts", "crate": null },
+      "engine": { "plugin": "router", "device": "rtr*" },
+      "io": { "in": "audio", "out": "audio" },
+      "guide": [
+        "SET LEVEL on PGM, SUB, AUX and IFB.",
+        "HOLD INTERRUPT on IFB 1 to talk.",
+        "PICK an RTR slot for the Tap router.",
+        "PUSH AFL on a destination.",
+        "LISTEN on the monitor bus."
+      ]
+    }
+  ]
+}

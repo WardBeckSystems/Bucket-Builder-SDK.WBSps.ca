@@ -1,0 +1,5 @@
+{
+ "skip": {
+  "contracts": "a reference copy of part of the Audio Tap's plugin contract (crate wbs-plugin): it has no Cargo.toml and not all of its files, so Clippy cannot build it; the code is judged in Ward-Beck-Module-Core"
+ }
+}
